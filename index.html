@@ -75,13 +75,42 @@
     <meta property="twitter:description" content="No swiping, no games." />
     <meta property="twitter:image" content="/logo.png" />
 
-    <!-- Cookiebot Cookie Consent (async to prevent blocking parser) -->
+    <!-- 1. Consent Mode default: FIRST -->
+    <script data-cookieconsent="ignore">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
+      });
+    </script>
+
+    <!-- 2. GA4 (follows Consent Mode, no cookies until consent) -->
+    <script
+      async
+      data-cookieconsent="ignore"
+      src="https://www.googletagmanager.com/gtag/js?id=G-Y68XE6L9KR"
+    ></script>
+    <script data-cookieconsent="ignore">
+      gtag("js", new Date());
+      gtag("config", "G-Y68XE6L9KR");
+    </script>
+
+    <!-- 3. Cookiebot: auto blocking, NO async -->
     <script
       id="Cookiebot"
       src="https://consent.cookiebot.com/uc.js"
       data-cbid="f538cba3-f5a1-4783-a0e6-df44cc37fcf0"
+      data-blockingmode="auto"
       type="text/javascript"
-      async
     ></script>
 
     <style id="cookiebot-custom-styling">
@@ -735,21 +764,8 @@
       })();
     </script>
 
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-Y68XE6L9KR"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-Y68XE6L9KR");
-    </script>
-
-    <!-- Meta Pixel Code -->
-    <script>
+    <!-- 5. Meta Pixel: runs only after Marketing consent -->
+    <script type="text/plain" data-cookieconsent="marketing">
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
         n = f.fbq = function () {
@@ -775,20 +791,14 @@
       );
       fbq("init", "1413690413617529");
       fbq("track", "PageView");
+      window.addEventListener("CookiebotOnConsentReady", function () {
+        fbq("consent", Cookiebot.consent.marketing ? "grant" : "revoke");
+      });
     </script>
-
     <!-- End Meta Pixel Code -->
   </head>
 
   <body>
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display: none"
-        src="https://www.facebook.com/tr?id=1413690413617529&ev=PageView&noscript=1"
-      />
-    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
