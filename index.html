@@ -633,7 +633,7 @@
     </style>
 
     <!-- Helper script to format button casing, order, and handle Show details link redirect -->
-    <script>
+    <script data-cookieconsent="ignore">
       (function () {
         function setupCookiebotBanner() {
           var dialog = document.getElementById("CybotCookiebotDialog");
@@ -822,6 +822,10 @@
 
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script
+      type="module"
+      data-cookieconsent="ignore"
+      src="/src/main.tsx"
+    ></script>
   </body>
 </html>

@@ -3,8 +3,27 @@ import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
 
+  /** Preserve data-cookieconsent="ignore" on Vite's injected module entry script. */
+  function cookiebotIgnoreEntryPlugin() {
+    return {
+      name: 'cookiebot-ignore-entry',
+      transformIndexHtml: {
+        order: 'post' as const,
+        handler(html: string) {
+          return html.replace(
+            /<script\b([^>]*\btype="module"[^>]*)>/gi,
+            (match, attrs) =>
+              attrs.includes('data-cookieconsent=')
+                ? match
+                : `<script${attrs} data-cookieconsent="ignore">`,
+          );
+        },
+      },
+    };
+  }
+
   export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), cookiebotIgnoreEntryPlugin()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

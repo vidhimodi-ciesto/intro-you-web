@@ -85,6 +85,7 @@ export default function Contact() {
     const script = document.createElement("script");
     script.src =
       "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.setAttribute("data-cookieconsent", "ignore");
     script.async = true;
     script.defer = true;
     script.addEventListener("load", renderTurnstile);
