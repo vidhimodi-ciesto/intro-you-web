@@ -32,3 +32,42 @@ export function getReferrerSource() {
     return "unknown";
   }
 }
+
+const KEY = "referrer_source";
+
+// Work out the source once, when the site first loads.
+// Keep it in memory only. Do NOT save it yet.
+const initialSource =
+  typeof window !== "undefined" ? getReferrerSource() : "direct";
+
+function hasStatisticsConsent() {
+  return !!(
+    window.Cookiebot &&
+    window.Cookiebot.consent &&
+    window.Cookiebot.consent.statistics
+  );
+}
+
+function syncReferrerSource() {
+  if (hasStatisticsConsent()) {
+    if (!sessionStorage.getItem(KEY)) {
+      sessionStorage.setItem(KEY, initialSource);
+    }
+  } else {
+    sessionStorage.removeItem(KEY);
+  }
+}
+
+let listenersBound = false;
+
+export function initReferrerSource() {
+  if (typeof window === "undefined") return;
+  syncReferrerSource(); // user already accepted or declined earlier
+  if (listenersBound) return;
+  listenersBound = true;
+  window.addEventListener("CookiebotOnAccept", syncReferrerSource);
+  window.addEventListener("CookiebotOnConsentReady", syncReferrerSource);
+  window.addEventListener("CookiebotOnDecline", function () {
+    sessionStorage.removeItem(KEY); // user takes back consent
+  });
+}

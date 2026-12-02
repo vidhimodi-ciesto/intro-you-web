@@ -764,6 +764,28 @@
       })();
     </script>
 
+    <script data-cookieconsent="ignore">
+      // Fix: "Essential Only" must always save necessary cookies only
+      document.addEventListener(
+        "click",
+        function (e) {
+          var btn = e.target.closest(
+            "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection",
+          );
+          if (!btn) return;
+          ["Preferences", "Statistics", "Marketing"].forEach(function (cat) {
+            ["", "Inline"].forEach(function (suffix) {
+              var cb = document.getElementById(
+                "CybotCookiebotDialogBodyLevelButton" + cat + suffix,
+              );
+              if (cb) cb.checked = false;
+            });
+          });
+        },
+        true,
+      );
+    </script>
+
     <!-- 5. Meta Pixel: runs only after Marketing consent -->
     <script type="text/plain" data-cookieconsent="marketing">
       !(function (f, b, e, v, n, t, s) {

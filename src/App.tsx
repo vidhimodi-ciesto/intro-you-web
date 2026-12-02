@@ -54,7 +54,7 @@
   import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from "react-router-dom";
   import { useEffect, useState } from "react";
   import { Helmet, HelmetProvider } from "react-helmet-async";
-  import { getReferrerSource } from "./utils/referrerSource";
+  import { initReferrerSource } from "./utils/referrerSource";
 
   import { HomePage } from "./components/HomePage";
   import TermsPage from "./components/TermsPage";
@@ -112,15 +112,9 @@
   }
 
   export default function App() {
-    const referrerSourceKey = "referrer_source";
-    if (
-      typeof window !== "undefined" &&
-      !sessionStorage.getItem(referrerSourceKey)
-    ) {
-      const val = getReferrerSource();
-      console.log("Captured referrer source:", val); // TEMP
-      sessionStorage.setItem(referrerSourceKey, val);
-    }
+    useEffect(() => {
+      initReferrerSource();
+    }, []);
 
     const [loading, setLoading] = useState(true);
 
