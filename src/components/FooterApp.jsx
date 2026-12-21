@@ -116,6 +116,14 @@ const FooterApp = () => {
                     </span>
                   </li>
                   <li className="mb-5">
+                    <Link
+                      to="/introyou-reviews"
+                      className="hover:text-black transition-colors text-0E0E0E"
+                    >
+                      IntroYou Reviews
+                    </Link>
+                  </li>
+                  <li className="mb-5">
                     {/* <a
                                   href="#"
                                   className="hover:text-black transition-colors"

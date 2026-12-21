@@ -11,3 +11,52 @@
 .press-logos-swiper .swiper-pagination {
   bottom: 0;
 }
+
+/* IntroYou Reviews Carousel Overrides */
+.reviews-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.reviews-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.reviews-swiper .swiper-slide {
+  width: 100% !important;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.reviews-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reviews-dot {
+  width: 18px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    width 0.2s ease;
+}
+
+.reviews-dot:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.reviews-dot--active,
+.reviews-dot--active:hover {
+  width: 24px;
+  background-color: #ffffff;
+}

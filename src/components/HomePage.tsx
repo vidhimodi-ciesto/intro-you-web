@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import {  ChevronDown, ChevronUp } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react";
 // import heroBackground from "../assets/banner-video.mov";
 import heroBackground from "../assets/banner-video-mp4.mp4";
 import posterImg from "../assets/poster-img.png";
@@ -35,9 +35,42 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import "../styles/swiper-custom.css";
-import { FreeMode, Autoplay, Pagination } from "swiper/modules";
+import { FreeMode, Autoplay, Pagination, A11y } from "swiper/modules";
 import FooterApp from "./FooterApp";
 import HeaderApp from "./HeaderApp";
+
+const MEMBER_REVIEWS = [
+  {
+    name: "Priya",
+    label: "IntroYou Member",
+    quote:
+      "“I’ve absolutely loved the concept of this platform and in my case it’s proven successful. Thank you for all your support and for introducing me to Amit! Things progressed positively and we’re now in a relationship.”",
+  },
+  {
+    name: "Gurps",
+    label: "IntroYou Member",
+    quote:
+      "“Thank you for building something genuinely different in a space that often feels quite impersonal! It genuinely feels like there are real people behind this platform who actually care about users.Your support & the customer experience has been excellent!”",
+  },
+  {
+    name: "Vikesh",
+    label: "IntroYou Member",
+    quote:
+      "The whole process with IntroYou feels professional but personal at the same time, which makes dating that little bit easier. I’ve been introduced to a number of compatible people. It’s different from the typical dating apps.",
+  },
+  {
+    name: "Sim",
+    label: "IntroYou Member",
+    quote:
+      "Never thought anything would come of this but so glad I took that leap of faith. I have connected with someone and things are going well. I’d love to keep the team updated. Thank you for what you do, it’s amazing!",
+  },
+  {
+    name: "Meera",
+    label: "IntroYou Member",
+    quote:
+      "“I opened up to dating again after a while and decided to join IntroYou. I’ve since been on a few dates and I feel optimistic about meeting my person! The team took the time to understand what’s important to me, which I’m really grateful for.”",
+  },
+];
 
 interface HomePageProps { }
 
@@ -57,6 +90,8 @@ const [started, setStarted] = useState(false);
 
 const videoRef = useRef<HTMLVideoElement | null>(null);
 const [videoStarted, setVideoStarted] = useState(false);
+const reviewsSwiperRef = useRef<any>(null);
+const [activeReview, setActiveReview] = useState(0);
 
 const getProfileUrl = () => {
   const params = new URLSearchParams({ source: referrerSource });
@@ -1140,6 +1175,112 @@ you only meet like-minded singles who match your standards.
               <span className="letter-04" style={{ backgroundColor: "transparent" }}>Find your match</span>
               <img src={heartButtonIcon} alt="heart" className="w-5 h-5 h-icon" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* IntroYou Reviews Section */}
+      <section className="reviews-section" id="reviews" aria-labelledby="introyou-reviews-heading">
+        <div className="container">
+          <div className="reviews-header">
+            <h2
+              id="introyou-reviews-heading"
+              className="playfair-display font-semibold letter-53 text-0E0E0E reviews-heading"
+            >
+              <span style={{ color: "#820080" }}>IntroYou</span> Reviews
+            </h2>
+            <p className="reviews-subheading">What our members say</p>
+          </div>
+
+          <div className="reviews-carousel-outer">
+            <button
+              type="button"
+              className="reviews-arrow-desktop"
+              aria-label="Previous review"
+              onClick={() => reviewsSwiperRef.current?.slidePrev()}
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <div className="reviews-card-shell">
+              <div className="reviews-card-surface">
+                <Swiper
+                  modules={[A11y]}
+                  slidesPerView={1}
+                  spaceBetween={0}
+                  rewind={true}
+                  onSwiper={(swiper) => {
+                    reviewsSwiperRef.current = swiper;
+                  }}
+                  onSlideChange={(swiper) => {
+                    setActiveReview(swiper.activeIndex);
+                  }}
+                  className="reviews-swiper"
+                >
+                  {MEMBER_REVIEWS.map((review) => (
+                    <SwiperSlide key={review.name}>
+                      <div className="reviews-slide-body">
+                        <p className="reviews-quote">{review.quote}</p>
+                        <p className="reviews-author">{review.name}</p>
+                        <p className="reviews-label">{review.label}</p>
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
+
+              <div className="reviews-card-footer">
+                <button
+                  type="button"
+                  className="reviews-arrow-mobile"
+                  aria-label="Previous review"
+                  onClick={() => reviewsSwiperRef.current?.slidePrev()}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                <div className="reviews-pagination" role="tablist" aria-label="Review slides">
+                  {MEMBER_REVIEWS.map((review, index) => (
+                    <button
+                      key={review.name}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeReview === index}
+                      aria-label={`View review ${index + 1} from ${review.name}`}
+                      className={`reviews-dot ${activeReview === index ? "reviews-dot--active" : ""}`}
+                      onClick={() => reviewsSwiperRef.current?.slideTo(index)}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="reviews-arrow-mobile"
+                  aria-label="Next review"
+                  onClick={() => reviewsSwiperRef.current?.slideNext()}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="reviews-arrow-desktop"
+              aria-label="Next review"
+              onClick={() => reviewsSwiperRef.current?.slideNext()}
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="reviews-read-more-wrap">
+            <Link
+              to="/introyou-reviews"
+              className="reviews-read-more-link"
+            >
+              Read more IntroYou reviews
+            </Link>
           </div>
         </div>
       </section>

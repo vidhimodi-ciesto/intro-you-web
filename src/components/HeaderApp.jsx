@@ -161,6 +161,12 @@ const HeaderApp = ({ refCode = null }) => {
             >
               How it Works
             </span>
+            <Link
+              to="/introyou-reviews"
+              className="text-gray-700 hover:text-[#820080] transition-colors duration-200"
+            >
+              IntroYou Reviews
+            </Link>
             <button
               onClick={() => navigate("/pricing")}
               className="text-gray-700 hover:text-[#820080] transition-colors duration-200"
@@ -346,6 +352,13 @@ const HeaderApp = ({ refCode = null }) => {
               >
                 How it Works
               </span>
+              <Link
+                to="/introyou-reviews"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-gray-700 hover:text-[#820080] transition-all duration-200 hover:translate-x-1 cursor-pointer"
+              >
+                IntroYou Reviews
+              </Link>
 
               <span
                 onClick={() => handleScrollTo("faq")}

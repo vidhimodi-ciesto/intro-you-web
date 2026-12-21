@@ -61,6 +61,7 @@
   import PolicyPage from "./components/PolicyPage";
   import SafeDating from "./components/SafeDating";
   import Contact from "./components/Contact";
+  import ReviewsPage from "./components/ReviewsPage";
   import RegionBlockedPage from "./components/RegionBlockedPage";
   import CookieConsentBanner from "./components/CookieConsentBanner";
 
@@ -165,6 +166,7 @@
             <Route path="/policy" element={<PolicyPage />} />
             <Route path="/safedatingpolicy" element={<SafeDating />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/introyou-reviews" element={<ReviewsPage />} />
             <Route path="/blocked" element={<RegionBlockedPage />} />
           </Routes>
           {/* Cookiebot CMP is now loaded via index.html */}
