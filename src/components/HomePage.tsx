@@ -50,19 +50,19 @@ const MEMBER_REVIEWS = [
     name: "Gurps",
     label: "IntroYou Member",
     quote:
-      "“Thank you for building something genuinely different in a space that often feels quite impersonal! It genuinely feels like there are real people behind this platform who actually care about users.Your support & the customer experience has been excellent!”",
+      "“Thank you for building something different in a space that often feels quite impersonal! It feels like there are real people behind this platform who actually care about users.Your support & the customer experience has been excellent!”",
   },
   {
     name: "Vikesh",
     label: "IntroYou Member",
     quote:
-      "The whole process with IntroYou feels professional but personal at the same time, which makes dating that little bit easier. I’ve been introduced to a number of compatible people. It’s different from the typical dating apps.",
+      "“The whole process with IntroYou feels professional but personal at the same time, which makes dating that little bit easier. I’ve been introduced to a number of compatible people. It’s different from the typical dating apps.”",
   },
   {
     name: "Sim",
     label: "IntroYou Member",
     quote:
-      "Never thought anything would come of this but so glad I took that leap of faith. I have connected with someone and things are going well. I’d love to keep the team updated. Thank you for what you do, it’s amazing!",
+      "“Never thought anything would come of this but so glad I took that leap of faith. I have connected with someone and things are going well. I’d love to keep the team updated. Thank you for what you do, it’s amazing!”",
   },
   {
     name: "Meera",

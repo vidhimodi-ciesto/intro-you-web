@@ -8,78 +8,90 @@ import eventPhoto3 from "../assets/reviews/image-3.png";
 import eventPhoto4 from "../assets/reviews/image-4.jpg";
 
 interface ReviewItem {
+  id: string;
   name: string;
   membership: string;
   quote: string;
 }
 
-const REVIEWS: ReviewItem[] = [
-  {
+const REVIEWS_BY_ID: Record<string, ReviewItem> = {
+  gurps: {
+    id: "gurps",
+    name: "Gurps",
+    membership: "Concierge Member",
+    quote:
+      "“Thank you for building something different in a space that often feels quite impersonal! It feels like there are real people behind this platform who actually care about users.Your support & the customer experience has been excellent!”",
+  },
+  priya: {
+    id: "priya",
     name: "Priya",
     membership: "Complete Member",
     quote:
       "“I’ve absolutely loved the concept of this platform and in my case it’s proven successful. Thank you for all your support and for introducing me to Amit! Things progressed positively and we’re now in a relationship.”",
   },
-  {
-    name: "Gurps",
-    membership: "Concierge Member",
-    quote:
-      "“Thank you for building something genuinely different in a space that often feels quite impersonal! It genuinely feels like there are real people behind this platform who actually care about users.Your support & the customer experience has been excellent!”",
-  },
-  {
+  vikesh: {
+    id: "vikesh",
     name: "Vikesh",
     membership: "Concierge Member",
     quote:
       "“The whole process with IntroYou feels professional but personal at the same time, which makes dating that little bit easier. I’ve been introduced to a number of compatible people. It’s different from the typical dating apps.”",
   },
-  {
+  sim: {
+    id: "sim",
     name: "Sim",
     membership: "Complete Member",
     quote:
       "“Never thought anything would come of this but so glad I took that leap of faith. I have connected with someone and things are going well. I’d love to keep the team updated. Thank you for what you do, it’s amazing!”",
   },
-  {
+  meera: {
+    id: "meera",
     name: "Meera",
     membership: "Complete Member",
     quote:
       "“I opened up to dating again after a while and decided to join IntroYou. I’ve since been on a few dates and I feel optimistic about meeting my person! The team took the time to understand what’s important to me, which I’m really grateful for.”",
   },
-  {
+  raj: {
+    id: "raj",
     name: "Raj",
     membership: "Free Member",
     quote:
       "“I like that IntroYou is built around intention. Getting introduced to people who actually want the same thing is refreshing. Only on the free membership for now but have had a few intros already. Happy with it overall!”",
   },
-  {
+  tara: {
+    id: "tara",
     name: "Tara",
     membership: "Concierge Member",
     quote:
       "“Appreciated how private the service is. As someone working in media, I'm not comfortable having a public profile on dating apps, so IntroYou has been the perfect fit for me. It also saves me a lot of time. Thank you again!”",
   },
-  {
+  shyam: {
+    id: "shyam",
     name: "Shyam",
     membership: "Complete Member",
     quote:
-      "A family member recommended IntroYou to me, so I decided to go for the complete membership. I met my partner through the platform and we've been together for just over six months now. Things are going really well and I'm glad I gave it a go. I'll definitely be recommending IntroYou to friends.",
+      "“A family member recommended IntroYou to me, so I decided to go for the complete membership. I met my partner through the platform and we've been together for just over six months now. Things are going really well and I'm glad I gave it a go. I'll definitely be recommending IntroYou to friends.”",
   },
-  {
+  gurleen: {
+    id: "gurleen",
     name: "Gurleen",
     membership: "Complete Member",
     quote:
-      "Happy to have joined you guys. The intros on the platform have felt really thoughtful. I went to one of your events recently and actually met someone I'd matched with on the platform. Since then, we've properly started talking and are now dating. Thanks again for providing this service, it's very much needed!",
+      "“Happy to have joined you guys. The intros on the platform have felt really thoughtful. I went to one of your events recently and actually met someone I'd matched with on the platform. Since then, we've properly started talking and are now dating. Thanks again for providing this service, it's very much needed!”",
   },
-];
+};
 
 function ReviewCard({
   review,
   fullWidth = false,
+  mobileOrder,
 }: {
   review: ReviewItem;
   fullWidth?: boolean;
+  mobileOrder: number;
 }) {
   return (
     <article
-      className={`reviews-page-card ${fullWidth ? "reviews-grid-full" : ""}`}
+      className={`reviews-page-card ${fullWidth ? "reviews-grid-full" : ""} reviews-mob-order-${mobileOrder}`}
     >
       <div>
         <span className="reviews-page-quote-mark" aria-hidden="true">
@@ -139,9 +151,15 @@ export default function ReviewsPage() {
           </header>
 
           <div className="reviews-page-grid">
-            {/* Row 1: Review 1 + Picture 1 */}
-            <ReviewCard review={REVIEWS[0]} />
-            <div className="reviews-photo-card">
+            {/* Row 1: Gurps (Full width) */}
+            <ReviewCard review={REVIEWS_BY_ID.gurps} fullWidth mobileOrder={1} />
+
+            {/* Row 2: Priya + Vikesh */}
+            <ReviewCard review={REVIEWS_BY_ID.priya} mobileOrder={2} />
+            <ReviewCard review={REVIEWS_BY_ID.vikesh} mobileOrder={4} />
+
+            {/* Row 3: Picture 1 + Picture 2 */}
+            <div className="reviews-photo-card reviews-mob-order-3">
               <img
                 src={eventPhoto1}
                 alt="Two signature cocktails stamped with the IntroYou logo at an IntroYou singles event"
@@ -150,12 +168,7 @@ export default function ReviewsPage() {
                 decoding="async"
               />
             </div>
-
-            {/* Row 2: Review 2 (Full width) */}
-            <ReviewCard review={REVIEWS[1]} fullWidth />
-
-            {/* Row 3: Picture 2 + Review 3 */}
-            <div className="reviews-photo-card">
+            <div className="reviews-photo-card reviews-mob-order-6">
               <img
                 src={eventPhoto2}
                 alt="IntroYou co-founders speaking with a microphone at an IntroYou members event"
@@ -165,13 +178,12 @@ export default function ReviewsPage() {
                 decoding="async"
               />
             </div>
-            <ReviewCard review={REVIEWS[2]} />
 
-            {/* Row 4: Review 4 (Full width) */}
-            <ReviewCard review={REVIEWS[3]} fullWidth />
+            {/* Row 4: Sim (Full width) */}
+            <ReviewCard review={REVIEWS_BY_ID.sim} fullWidth mobileOrder={5} />
 
             {/* Row 5: Picture 3 + Picture 4 */}
-            <div className="reviews-photo-card reviews-photo-card--row5">
+            <div className="reviews-photo-card reviews-mob-order-9">
               <img
                 src={eventPhoto3}
                 alt="Smiling guests dining together at an IntroYou curated dinner event"
@@ -181,7 +193,7 @@ export default function ReviewsPage() {
                 decoding="async"
               />
             </div>
-            <div className="reviews-photo-card reviews-photo-card--row5">
+            <div className="reviews-photo-card reviews-mob-order-12">
               <img
                 src={eventPhoto4}
                 alt="Guests mingling at an evening IntroYou matchmaking social event"
@@ -192,16 +204,16 @@ export default function ReviewsPage() {
               />
             </div>
 
-            {/* Row 6: Review 5 + Review 6 */}
-            <ReviewCard review={REVIEWS[4]} />
-            <ReviewCard review={REVIEWS[5]} />
+            {/* Row 6: Meera + Raj */}
+            <ReviewCard review={REVIEWS_BY_ID.meera} mobileOrder={7} />
+            <ReviewCard review={REVIEWS_BY_ID.raj} mobileOrder={8} />
 
-            {/* Row 7: Review 7 (Full width) */}
-            <ReviewCard review={REVIEWS[6]} fullWidth />
+            {/* Row 7: Tara (Full width) */}
+            <ReviewCard review={REVIEWS_BY_ID.tara} fullWidth mobileOrder={10} />
 
-            {/* Row 8: Review 8 + Review 9 */}
-            <ReviewCard review={REVIEWS[7]} />
-            <ReviewCard review={REVIEWS[8]} />
+            {/* Row 8: Shyam + Gurleen */}
+            <ReviewCard review={REVIEWS_BY_ID.shyam} mobileOrder={11} />
+            <ReviewCard review={REVIEWS_BY_ID.gurleen} mobileOrder={13} />
           </div>
 
           {/* Bottom Banner */}
