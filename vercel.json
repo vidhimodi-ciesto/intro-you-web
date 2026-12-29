@@ -34,30 +34,6 @@
   ],
   "rewrites": [
     {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "intro-you-web.vercel.app"
-        }
-      ],
-      "destination": "/robots-staging.txt"
-    },
-    {
-      "source": "/robots.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": ".*\\.vercel\\.app"
-        }
-      ],
-      "destination": "/robots-staging.txt"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/robots-prod.txt"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
