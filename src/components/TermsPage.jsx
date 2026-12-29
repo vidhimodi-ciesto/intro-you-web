@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronUp } from "lucide-react";
 import logoImage from "figma:asset/1317259af126a2231a0e530aedf3b68e2e27ad9e.png";
@@ -14,6 +15,10 @@ const TermsPage = () => {
   const navigate = useNavigate()
 
   return <div className="min-h-screen bg-white">
+    <Helmet>
+      <title>Terms and Conditions | IntroYou</title>
+      <link rel="canonical" href="https://intro-you.com/terms" />
+    </Helmet>
     {/* Header */}
     <HeaderApp />
 

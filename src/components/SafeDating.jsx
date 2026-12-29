@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import FooterApp from "./FooterApp";
 import HeaderApp from "./HeaderApp";
 
@@ -6,6 +7,10 @@ const SafeDating = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return <div className="min-h-screen bg-white">
+        <Helmet>
+            <title>Safe Dating Policy | IntroYou</title>
+            <link rel="canonical" href="https://intro-you.com/safedatingpolicy" />
+        </Helmet>
         {/* Header */}
         <HeaderApp />
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { Suspense } from "react";
+import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import logoImage from "figma:asset/1317259af126a2231a0e530aedf3b68e2e27ad9e.png";
 
@@ -18,6 +19,9 @@ function Page() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col pb-16 md:max-w-sm mx-auto">
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <header className="flex justify-center pt-8 px-6 bg-white">
         <div className="flex items-center gap-2">
           <img src={logoImage} alt="IntroYou Logo" className="h-10 sm:h-12" />

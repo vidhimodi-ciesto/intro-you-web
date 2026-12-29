@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 
 import "swiper/css";
 import "swiper/css/free-mode";
@@ -155,6 +156,10 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      <Helmet>
+        <title>Contact Us | IntroYou</title>
+        <link rel="canonical" href="https://intro-you.com/contact" />
+      </Helmet>
       {/* Header */}
       <HeaderApp />
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import FooterApp from "./FooterApp";
 import HeaderApp from "./HeaderApp";
 
@@ -7,6 +8,10 @@ const PolicyPage = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <Helmet>
+        <title>Privacy Policy | IntroYou</title>
+        <link rel="canonical" href="https://intro-you.com/policy" />
+      </Helmet>
       {/* Header */}
       <HeaderApp />
 
