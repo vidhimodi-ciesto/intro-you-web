@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react";
 // import heroBackground from "../assets/banner-video.mov";
@@ -354,6 +355,9 @@ useEffect(() => {
   return (
     
     <div className="min-h-screen bg-white">
+      <Helmet>
+        <link rel="canonical" href="https://intro-you.com/" />
+      </Helmet>
       {/* Header */}
       <HeaderApp refCode={refCode} />
 

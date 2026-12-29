@@ -143,8 +143,19 @@
       };
     }, []);
 
+    const isProductionHost =
+      typeof window !== "undefined" &&
+      (window.location.hostname === "intro-you.com" ||
+        window.location.hostname === "www.intro-you.com");
+
     return (
       <HelmetProvider>
+        <Helmet>
+          <meta
+            name="robots"
+            content={isProductionHost ? "index, follow" : "noindex, nofollow"}
+          />
+        </Helmet>
         {loading && (
           <div
             className="fixed inset-0 flex items-center justify-center bg-white z-50"
